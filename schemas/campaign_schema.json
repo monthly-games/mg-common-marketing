@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Marketing Campaign Schema",
+  "type": "object",
+  "required": ["campaign_id", "game_id", "name", "type", "period", "budget"],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "description": "캠페인 고유 ID"
+    },
+    "game_id": {
+      "type": "string",
+      "description": "게임 ID"
+    },
+    "name": {
+      "type": "string",
+      "description": "캠페인명"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["launch", "retention", "reactivation", "seasonal"],
+      "description": "캠페인 타입"
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "number" },
+        "currency": { "type": "string", "default": "USD" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "regions": { "type": "array", "items": { "type": "string" } },
+        "age_range": { "type": "string" },
+        "interests": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "budget_ratio": { "type": "number" }
+        }
+      }
+    },
+    "kpi": {
+      "type": "object",
+      "properties": {
+        "target_cpi": { "type": "number" },
+        "target_roas_d7": { "type": "number" },
+        "target_retention_d1": { "type": "number" }
+      }
+    }
+  }
+}

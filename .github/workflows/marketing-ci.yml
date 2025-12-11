@@ -1,0 +1,31 @@
+name: Marketing CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON schemas
+        run: |
+          for f in schemas/*.json templates/*.json; do
+            if [ -f "$f" ]; then
+              echo "Validating $f"
+              python -m json.tool "$f" > /dev/null
+            fi
+          done
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v14
+        with:
+          globs: |
+            **/*.md
+            !node_modules
